@@ -279,7 +279,7 @@ p_final <- ggplot(                    # 1. Start a plot ...
     method = "lm",                    #    "lm" = straight line (linear model)
     se = TRUE                         #    se: show the shaded 95% confidence band
   ) +
-  facet_wrap(~site) +                 # 9. Facets: one panel per site ("~" reads as "by")
+  facet_wrap(~site, axes = "all") +   # 9. Facets: one panel per site ("~" reads as "by")
   scale_color_viridis_d(end = 0.8) +  # 10. Scale: colorblind-safe viridis colors for
                                       #     discrete groups; end = 0.8 avoids the pale
                                       #     yellow end that is hard to see on white
@@ -289,7 +289,10 @@ p_final <- ggplot(                    # 1. Start a plot ...
     color = "Arm"
   ) +
   theme_minimal(base_size = 12)       # 12. Theme: the non-data look (no grey background);
-                                      #     base_size sets the font size for all text
+                                      #     base_size sets the font size for all text 
+                                   
+                                      
+                                      
  
 p_final
 ```
@@ -349,8 +352,13 @@ per site, all on the same axes. Read `~` as "by".
 #| label: gg-step4
 #| fig-width: 8
 #| fig-height: 5.5
-p4 <- p3 + facet_wrap(~site)
+
+#p4 <- p3 + facet_wrap(~site)
+#p4
+
+p4 <- p3 + facet_wrap(~site, axes = "all") # use your facet variable; keep any other facet args (e.g. scales) you had
 p4
+
 ```
  
 **Layer 5 — a scale.** A *scale* controls how data values become something you
@@ -362,7 +370,7 @@ step.
 #| label: gg-step5
 #| fig-width: 8
 #| fig-height: 5.5
-p5 <- p4 + scale_color_viridis_d(end = 0.8)
+p5 <- p4 + scale_color_viridis_d(end = 0.8)  # avoid the pale yellow end that is hard to see on white
 p5
 ```
  
@@ -389,8 +397,13 @@ background; `base_size` sets the font size for all text at once.
 #| label: gg-step7
 #| fig-width: 8
 #| fig-height: 5.5
-p7 <- p6 + theme_minimal(base_size = 12)
+p7 <- p6 + theme_minimal(base_size = 12) #+ 
+  #theme(
+  #  axis.line = element_line(arrow = arrow(length = unit(2, "mm"))), # add arrows to axes
+  #  panel.grid = element_blank() # remove gridlines
+  #)
 p7
+
 ```
  
 `p7` is identical to `p_final` from Section 3.1. Every plot in this workshop
@@ -491,7 +504,7 @@ Here is `p_final` next to a version where only four numbers changed: point
 p_basic <- ggplot(clinical_r, aes(x = biomarker, y = followup_score, color = arm)) +
   geom_point(size = 3, alpha = 0.5) +                  # bigger, more transparent points
   geom_smooth(method = "lm", linewidth = 1.5) +        # thicker lines
-  facet_wrap(~site) +
+  facet_wrap(~site, axes="all") +
   scale_color_viridis_d(end = 0.8) +
   labs(x = "Biomarker Level (ng/mL)", y = "Follow-up Score", color = "Arm") +
   theme_minimal(base_size = 14)                        # larger text
@@ -535,7 +548,7 @@ p_adv <- p_final +
       arrow = arrow(length = unit(2, "mm"))
     ),
     legend.position = "inside",                            # 3. legend inside the plot
-    legend.position.inside = c(0.9, 0.2),                  #    x, y between 0 and 1
+    legend.position.inside = c(0.9, 0.4),                  #    x, y between 0 and 1
     strip.text = element_text(face = "bold")               # 4. bold facet labels
   )
  
@@ -716,7 +729,8 @@ In tidyplots, colors are changed with `adjust_colors()`:
 clinical_r |>
   tidyplot(x = biomarker, y = followup_score, color = arm) |>
   add_data_points(alpha = 0.7) |>
-  adjust_colors(new_colors = c("#0072B2", "#D55E00"))
+  adjust_colors(new_colors = colors_continuous_viridis)
+
 ```
  
 ### 4.6 Point types (shapes)
@@ -815,7 +829,7 @@ p_polished <- ggplot(clinical_r,
                          color = arm, shape = arm, linetype = arm)) +
   geom_point(size = 2, alpha = 0.7) +
   geom_smooth(method = "lm", se = FALSE, linewidth = 1) +
-  facet_wrap(~site) +
+  facet_wrap(~site, axes = "all") +
   scale_color_viridis_d(end = 0.8) +
   scale_shape_manual(values = c(16, 17)) +
   scale_linetype_manual(values = c("solid", "dashed")) +
@@ -823,7 +837,9 @@ p_polished <- ggplot(clinical_r,
        color = "Arm", shape = "Arm", linetype = "Arm") +
   theme_minimal(base_size = 11) +
   theme(
-    panel.grid.minor = element_blank(),
+    panel.grid = element_blank(),
+    axis.line = element_line(        
+      arrow = arrow(length = unit(2, "mm"))),
     strip.text = element_text(face = "bold"),
     legend.position = "top"
   )
@@ -1078,6 +1094,7 @@ library(flextable)
 table1_custom %>% as_flex_table() %>% flextable::save_as_docx(path = "figures/table1.docx")
 ```
  
+
 #### Manual approach (if you want full control over which test runs)
  
 ```{r}
@@ -1800,7 +1817,7 @@ of putting them in each plot's title:
 #| label: panel-annotation-r
 #| fig-width: 10
 #| fig-height: 8
-((p1 + labs(title = NULL)) | (p2 + labs(title = NULL))) / (p3 + labs(title = NULL)) +
+((p1 + labs(title = "Scatter plot")) | (p2 + labs(title = "Boxplot"))) / (p3 + labs(title = "Histogram")) +
   plot_layout(guides = "collect") +
   plot_annotation(tag_levels = "A")
 ```
