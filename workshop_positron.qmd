@@ -1882,7 +1882,7 @@ pick **one** of the following and build a publication-ready version in R:
    per variable type
 2. A density plot or ridgeline plot comparing a continuous variable across
    groups
-3. A Kaplan-Meier curve comparing arms, with a risk table
+3. A Kaplan-Meier curve comparing sites, with a risk table
 4. A forest plot showing hazard ratios across 3+ subgroups of your choosing
 5. An ROC curve with AUC for biomarker predicting responder status
 6. A line chart of score trajectory over time by arm, with error bars
