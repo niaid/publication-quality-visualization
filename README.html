@@ -1,0 +1,1020 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>readme</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="README_files/libs/clipboard/clipboard.min.js"></script>
+<script src="README_files/libs/quarto-html/quarto.js" type="module"></script>
+<script src="README_files/libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="README_files/libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="README_files/libs/quarto-html/popper.min.js"></script>
+<script src="README_files/libs/quarto-html/tippy.umd.min.js"></script>
+<script src="README_files/libs/quarto-html/anchor.min.js"></script>
+<link href="README_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="README_files/libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="README_files/libs/bootstrap/bootstrap.min.js"></script>
+<link href="README_files/libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="README_files/libs/bootstrap/bootstrap-7a1ba01e1618e08d8f307002997fc2d6.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+
+
+</head>
+
+<body class="fullcontent quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-content" class="page-columns page-rows-contents page-layout-article">
+
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+
+
+
+<section id="publication-quality-visualization-with-r-python" class="level1">
+<h1>Publication-Quality Visualization with R &amp; Python</h1>
+<p>Workshop materials for a hands-on code-along session on producing publication-ready figures and statistical tables from clinical data, instructed by Yuyan Yi (December 4, 2026).</p>
+<hr>
+<section id="purpose" class="level2">
+<h2 class="anchored" data-anchor-id="purpose">Purpose</h2>
+<p>This workshop teaches participants how to move from raw tabular data to figures that meet the standards expected by biomedical journals — appropriate plot choice, colorblind-safe palettes, correct statistical tests, and export at publication DPI. All examples use a single simulated clinical trial dataset (200 synthetic patients, no real patient data) so every figure can be reproduced without any data-access requirements.</p>
+<p>The materials exist in two parallel formats:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Format</th>
+<th>File</th>
+<th>Best for</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Quarto (R only)</td>
+<td><code>workshop_positron.qmd</code></td>
+<td>R users (Positron, RStudio, VS Code)</td>
+</tr>
+<tr class="even">
+<td>Jupyter Notebook (Python only)</td>
+<td><code>Python_version/workshop_Python.ipynb</code></td>
+<td>Python users (Jupyter, VS Code, Positron)</td>
+</tr>
+</tbody>
+</table>
+<p>Both versions cover the same sections and produce equivalent figures.</p>
+<hr>
+</section>
+<section id="before-you-arrive" class="level2">
+<h2 class="anchored" data-anchor-id="before-you-arrive">Before You Arrive</h2>
+<p>Complete these steps the night before the workshop so you are ready to code along from the first minute.</p>
+<section id="install-the-required-software" class="level3">
+<h3 class="anchored" data-anchor-id="install-the-required-software">1. Install the required software</h3>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Software</th>
+<th>Tested version</th>
+<th>Download</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>R</td>
+<td>4.6.1</td>
+<td>https://cran.r-project.org</td>
+</tr>
+<tr class="even">
+<td>Python</td>
+<td>3.9.6–3.11.17 (tested)</td>
+<td>https://www.python.org/downloads</td>
+</tr>
+<tr class="odd">
+<td>Quarto</td>
+<td>latest</td>
+<td>https://quarto.org/docs/get-started</td>
+</tr>
+<tr class="even">
+<td>Positron</td>
+<td>latest</td>
+<td>https://github.com/posit-dev/positron/releases</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="choose-your-path" class="level3">
+<h3 class="anchored" data-anchor-id="choose-your-path">2. Choose your path</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Path</th>
+<th>File to open</th>
+<th>Setup steps below</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>R only</td>
+<td><code>workshop_positron.qmd</code></td>
+<td>R packages only</td>
+</tr>
+<tr class="even">
+<td>Python only</td>
+<td><code>Python_version/workshop_Python.ipynb</code></td>
+<td>Python packages only</td>
+</tr>
+<tr class="odd">
+<td>Both</td>
+<td>both files</td>
+<td>R and Python packages</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="install-r-packages" class="level3">
+<h3 class="anchored" data-anchor-id="install-r-packages">3. Install R packages</h3>
+<p>In an R console:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">"install_packages.R"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="install-python-packages" class="level3">
+<h3 class="anchored" data-anchor-id="install-python-packages">4. Install Python packages</h3>
+<p>In a terminal:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> venv .venv <span class="kw">&amp;&amp;</span> <span class="bu">source</span> .venv/bin/activate  <span class="co"># Windows: .venv\Scripts\activate</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="ex">pip</span> install <span class="at">-r</span> Python_version/requirements.txt</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="verify-your-setup" class="level3">
+<h3 class="anchored" data-anchor-id="verify-your-setup">5. Verify your setup</h3>
+<p>Run the check scripts to confirm everything loaded correctly:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># R</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>Rscript check_setup.R</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Python</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> Python_version/check_setup.py</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Each script prints the version of every package and exits with an error if anything is missing.</p>
+</section>
+<section id="opening-the-files" class="level3">
+<h3 class="anchored" data-anchor-id="opening-the-files">Opening the files</h3>
+<p>Open <code>workshop_positron.qmd</code> in Positron, RStudio, or VS Code (with the Quarto extension) for the R version, or <code>Python_version/workshop_Python.ipynb</code> for the Python version. Each file runs in its own kernel — no cross-language setup required.</p>
+<hr>
+</section>
+</section>
+<section id="repository-layout" class="level2">
+<h2 class="anchored" data-anchor-id="repository-layout">Repository Layout</h2>
+<pre><code>Publication Quality Visualization_workshop/
+├── workshop_positron.qmd          # R Quarto document (Positron edition)
+├── workshop_positron.html         # Pre-rendered HTML output of the Quarto document
+├── Publication Quality Visualization_workshop.pdf        # Slide deck used during the live workshop
+│
+├── Python_version/
+│   ├── workshop_Python.ipynb      # Python-only Jupyter notebook
+│   ├── clinical_trial_data.csv    # Dataset used by the Python version
+│   ├── longitudinal_data.csv
+│   └── pca_data.csv
+│
+└── Practice Exercise/
+    ├── R_version/
+    │   ├── Practice_Solutions_R.Rmd   # Worked solutions for all 9 options (R)
+    │   ├── Practice_Solutions_R.html  # Pre-rendered HTML output
+    │   ├── clinical_trial_data.csv
+    │   ├── longitudinal_data.csv
+    │   └── pca_data.csv
+    └── Python_version/
+        ├── Practice_Solutions_Python.ipynb  # Worked solutions for all 9 options (Python)
+        ├── clinical_trial_data.csv
+        ├── longitudinal_data.csv
+        └── pca_data.csv</code></pre>
+<hr>
+</section>
+<section id="workshop-sections" class="level2">
+<h2 class="anchored" data-anchor-id="workshop-sections">Workshop Sections</h2>
+<p>Each document walks through the following sections in order:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Section</th>
+<th>Key outputs</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>Generate synthetic clinical data</td>
+<td><code>clinical_trial_data.csv</code>, <code>longitudinal_data.csv</code>, <code>pca_data.csv</code></td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>Same Plot, Two Styles: ggplot2 and tidyplots</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>Grammar of graphics — scatter plot</td>
+<td>Faceted scatter with regression lines, colored by arm</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>Plot parameters quick reference</td>
+<td>Three-preset scatter plot (exploratory / presentation / publication)</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>Exporting for publication</td>
+<td>PDF and TIFF exports at 300 DPI</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>Choosing the right visualization</td>
+<td>Decision table + worked examples for each plot type</td>
+</tr>
+<tr class="odd">
+<td>6.1</td>
+<td>Table 1: summary statistics + group tests</td>
+<td>Formatted baseline-characteristics table with p-values</td>
+</tr>
+<tr class="even">
+<td>6.2</td>
+<td>Histogram and density plots</td>
+<td>Single density, multi-group overlay, ridgeline plot</td>
+</tr>
+<tr class="odd">
+<td>6.3</td>
+<td>Boxplot with jittered points</td>
+<td>Two-group and multi-group (ANOVA + Tukey pairwise)</td>
+</tr>
+<tr class="even">
+<td>6.4</td>
+<td>Bar chart: means with points</td>
+<td>Mean ± SD bar chart with significance stars</td>
+</tr>
+<tr class="odd">
+<td>6.5</td>
+<td>Scatter plot and PCA</td>
+<td>PC score plot, biplot with loading arrows, scree plot</td>
+</tr>
+<tr class="even">
+<td>6.6</td>
+<td>Line chart — longitudinal / repeated measures</td>
+<td>Mean ± SE over time by arm</td>
+</tr>
+<tr class="odd">
+<td>6.7</td>
+<td>Kaplan-Meier survival curve</td>
+<td>KM curve with confidence bands, log-rank p-value</td>
+</tr>
+<tr class="even">
+<td>6.8</td>
+<td>Forest plot</td>
+<td>Effect sizes (HR + 95% CI) across subgroups</td>
+</tr>
+<tr class="odd">
+<td>6.9</td>
+<td>ROC curve and AUC</td>
+<td>ROC curve with annotated AUC</td>
+</tr>
+<tr class="even">
+<td>6.10</td>
+<td>Stacked bar plot</td>
+<td>Proportional stacked bar with percentage labels</td>
+</tr>
+<tr class="odd">
+<td>6.11</td>
+<td>Heatmap</td>
+<td>Biomarker correlation heatmap with diverging colormap</td>
+</tr>
+<tr class="even">
+<td>7</td>
+<td>Multi-panel publication figure</td>
+<td>Combined panel figure (patchwork / gridspec)</td>
+</tr>
+<tr class="odd">
+<td>8</td>
+<td>Practice exercise</td>
+<td>Nine prompt options + publication-readiness checklist</td>
+</tr>
+</tbody>
+</table>
+<hr>
+</section>
+<section id="practice-exercise-solutions" class="level2">
+<h2 class="anchored" data-anchor-id="practice-exercise-solutions">Practice Exercise &amp; Solutions</h2>
+<p>The <code>Practice Exercise/</code> folder contains worked solutions for the 20-minute hands-on exercise at the end of the workshop. Both R and Python versions cover all 9 exercise options:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Option</th>
+<th>Exercise prompt</th>
+<th>Key technique</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>Table 1 comparing baseline characteristics by arm</td>
+<td><code>gtsummary</code> / <code>tableone</code>, t-test, chi-square</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>Density plot or ridgeline plot by group</td>
+<td><code>geom_density</code> / <code>kdeplot</code>, <code>ggridges</code> / <code>joypy</code></td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>Kaplan-Meier curve with risk table</td>
+<td><code>survminer::ggsurvplot</code> / <code>lifelines</code></td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>Forest plot: HR + 95% CI across 3+ subgroups</td>
+<td>Manual <code>ggplot2</code> / <code>matplotlib</code> errorbar on log scale</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>ROC curve with AUC for biomarker predicting response</td>
+<td><code>pROC::ggroc</code> / <code>sklearn.metrics.roc_curve</code></td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>Line chart of score trajectory over time by arm</td>
+<td><code>geom_errorbar</code> / <code>ax.errorbar</code>, mean ± SE</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>Annotated boxplot / mean ± SD bar comparing scores across site</td>
+<td>ANOVA + Tukey HSD, significance brackets</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>Stacked bar chart of smoker status by site</td>
+<td>3-category stacked bar, Okabe-Ito palette</td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td>PCA score plot or biplot of the biomarker panel</td>
+<td><code>prcomp</code> / <code>sklearn.PCA</code>, loading arrows, % variance labels</td>
+</tr>
+</tbody>
+</table>
+<p>Each solution file can be run independently — load the data in the first cell/chunk, then jump to whichever option(s) you worked on.</p>
+<hr>
+</section>
+<section id="datasets" class="level2">
+<h2 class="anchored" data-anchor-id="datasets">Datasets</h2>
+<p>All three datasets are synthetic — generated by the code in Section 1 of each document — and contain no real patient information. Each version folder includes its own copy of all three files so no path adjustments are needed.</p>
+<section id="clinical_trial_data.csv-main-dataset-200-rows" class="level3">
+<h3 class="anchored" data-anchor-id="clinical_trial_data.csv-main-dataset-200-rows"><code>clinical_trial_data.csv</code> — main dataset (200 rows)</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Column</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>patient_id</code></td>
+<td>ID</td>
+<td>PT-001 to PT-200</td>
+</tr>
+<tr class="even">
+<td><code>arm</code></td>
+<td>Categorical</td>
+<td>Control / Treatment (~50/50)</td>
+</tr>
+<tr class="odd">
+<td><code>age</code></td>
+<td>Continuous</td>
+<td>Normal, mean 58, SD 12</td>
+</tr>
+<tr class="even">
+<td><code>sex</code></td>
+<td>Categorical</td>
+<td>Female (52%) / Male (48%)</td>
+</tr>
+<tr class="odd">
+<td><code>site</code></td>
+<td>Categorical</td>
+<td>Site_1–Site_4 (Site_3 has a built-in lower outcome for the ANOVA example)</td>
+</tr>
+<tr class="even">
+<td><code>smoker</code></td>
+<td>Categorical</td>
+<td>Never (50%) / Former (30%) / Current (20%)</td>
+</tr>
+<tr class="odd">
+<td><code>biomarker</code></td>
+<td>Continuous</td>
+<td>Right-skewed, gamma(shape=2, scale=15)</td>
+</tr>
+<tr class="even">
+<td><code>baseline_score</code></td>
+<td>Continuous</td>
+<td>Normal, mean 50, SD 10</td>
+</tr>
+<tr class="odd">
+<td><code>followup_score</code></td>
+<td>Continuous</td>
+<td>Baseline minus treatment effect (Treatment drops ~8 pts, Control ~1 pt)</td>
+</tr>
+<tr class="even">
+<td><code>responder</code> / <code>response_label</code></td>
+<td>Binary / Categorical</td>
+<td>Response rate: Treatment 55%, Control 30%</td>
+</tr>
+<tr class="odd">
+<td><code>time_months</code> / <code>event</code></td>
+<td>Continuous / Binary</td>
+<td>Simulated time-to-event; 65% event rate</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="longitudinal_data.csv-repeated-measures-dataset-800-rows" class="level3">
+<h3 class="anchored" data-anchor-id="longitudinal_data.csv-repeated-measures-dataset-800-rows"><code>longitudinal_data.csv</code> — repeated-measures dataset (800 rows)</h3>
+<p>Same 200 patients measured at weeks 0, 4, 8, and 12. Used for the line chart section. Columns: <code>patient_id</code>, <code>arm</code>, <code>week</code>, <code>score</code>.</p>
+</section>
+<section id="pca_data.csv-multi-biomarker-dataset-200-rows" class="level3">
+<h3 class="anchored" data-anchor-id="pca_data.csv-multi-biomarker-dataset-200-rows"><code>pca_data.csv</code> — multi-biomarker dataset (200 rows)</h3>
+<p>Same 200 patients with 6 synthetic correlated biomarkers (<code>marker_1</code>–<code>marker_6</code>) plus <code>patient_id</code>, <code>arm</code>, <code>site</code>. Used for the PCA sections.</p>
+<hr>
+</section>
+</section>
+<section id="color-palettes" class="level2">
+<h2 class="anchored" data-anchor-id="color-palettes">Color Palettes</h2>
+<p>Both palettes used throughout the materials are chosen for accessibility:</p>
+<ul>
+<li><strong>Viridis</strong> — for continuous/ordered data. Perceptually uniform, monotonically increasing luminance, designed to remain legible in grayscale and under common forms of color vision deficiency. Built into matplotlib and ggplot2.</li>
+<li><strong>Okabe-Ito</strong> — for categorical data (arms, subgroups, sites). An 8-color qualitative palette that stays distinguishable across the most common forms of color blindness (Okabe &amp; Ito, 2008; popularized by Bang Wong, <em>Nature Methods</em>, 2011, doi:10.1038/nmeth.1618).</li>
+</ul>
+<hr>
+<blockquote class="blockquote">
+<p>Materials were drafted with assistance from Claude (Anthropic) and reviewed and edited by the instructor.</p>
+</blockquote>
+</section>
+</section>
+
+</main>
+<!-- /main column -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

@@ -116,23 +116,24 @@ Each document walks through the following sections in order:
 | # | Section | Key outputs |
 |---|---|---|
 | 1 | Generate synthetic clinical data | `clinical_trial_data.csv`, `longitudinal_data.csv`, `pca_data.csv` |
-| 2 | Grammar of graphics — scatter plot | Faceted scatter with regression lines, colored by arm |
-| 3 | Plot parameters quick reference | Three-preset scatter plot (exploratory / presentation / publication) |
-| 4 | Exporting for publication | PDF and TIFF exports at 300 DPI |
-| 5 | Choosing the right visualization | Decision table + worked examples for each plot type |
-| 5.1 | Table 1: summary statistics + group tests | Formatted baseline-characteristics table with p-values |
-| 5.2 | Histogram and density plots | Single density, multi-group overlay, ridgeline plot |
-| 5.3 | Boxplot with jittered points | Two-group and multi-group (ANOVA + Tukey pairwise) |
-| 5.4 | Bar chart: means with points | Mean ± SD bar chart with significance stars |
-| 5.5 | Scatter plot and PCA | PC score plot, biplot with loading arrows, scree plot |
-| 5.6 | Line chart — longitudinal / repeated measures | Mean ± SE over time by arm |
-| 5.7 | Kaplan-Meier survival curve | KM curve with confidence bands, log-rank p-value |
-| 5.8 | Forest plot | Effect sizes (HR + 95% CI) across subgroups |
-| 5.9 | ROC curve and AUC | ROC curve with annotated AUC |
-| 5.10 | Stacked bar plot | Proportional stacked bar with percentage labels |
-| 5.11 | Heatmap | Biomarker correlation heatmap with diverging colormap |
-| 6 | Multi-panel publication figure | Combined panel figure (patchwork / gridspec) |
-| 7 | Practice exercise | Nine prompt options + publication-readiness checklist |
+| 2 | Same Plot, Two Styles: ggplot2 and tidyplots |
+| 3 | Grammar of graphics — scatter plot | Faceted scatter with regression lines, colored by arm |
+| 4 | Plot parameters quick reference | Three-preset scatter plot (exploratory / presentation / publication) |
+| 5 | Exporting for publication | PDF and TIFF exports at 300 DPI |
+| 6 | Choosing the right visualization | Decision table + worked examples for each plot type |
+| 6.1 | Table 1: summary statistics + group tests | Formatted baseline-characteristics table with p-values |
+| 6.2 | Histogram and density plots | Single density, multi-group overlay, ridgeline plot |
+| 6.3 | Boxplot with jittered points | Two-group and multi-group (ANOVA + Tukey pairwise) |
+| 6.4 | Bar chart: means with points | Mean ± SD bar chart with significance stars |
+| 6.5 | Scatter plot and PCA | PC score plot, biplot with loading arrows, scree plot |
+| 6.6 | Line chart — longitudinal / repeated measures | Mean ± SE over time by arm |
+| 6.7 | Kaplan-Meier survival curve | KM curve with confidence bands, log-rank p-value |
+| 6.8 | Forest plot | Effect sizes (HR + 95% CI) across subgroups |
+| 6.9 | ROC curve and AUC | ROC curve with annotated AUC |
+| 6.10 | Stacked bar plot | Proportional stacked bar with percentage labels |
+| 6.11 | Heatmap | Biomarker correlation heatmap with diverging colormap |
+| 7 | Multi-panel publication figure | Combined panel figure (patchwork / gridspec) |
+| 8 | Practice exercise | Nine prompt options + publication-readiness checklist |
 
 ---
 
