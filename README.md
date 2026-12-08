@@ -2,6 +2,10 @@
 
 Workshop materials for a hands-on code-along session on producing publication-ready figures and statistical tables from clinical data, instructed by Yuyan Yi (December 4, 2026).
 
+Video of live training session:
+
+https://s3.amazonaws.com/proj-bip-prod-publicread/training/publication-quality-visualization/BCBB%20Webinar%20Publication-quality-visualization.mp4
+
 ---
 
 ## Purpose
